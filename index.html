@@ -14,7 +14,11 @@ main{max-width:1000px;margin:auto;padding:14px}
 .group{margin:18px 0 20px}.group h2{font-size:15px;color:#c94f89;margin:0 0 9px;padding:8px 10px;background:#fff0f6;border-radius:10px}.group h2 small{font-size:10px;color:#a97890;font-weight:400;margin-left:5px}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .card{min-width:0;background:#fff;border:1px solid var(--line);border-radius:13px;padding:8px 6px;box-shadow:0 3px 10px #eab5cc20}
-.art{height:118px;border-radius:9px;background:linear-gradient(145deg,#fff8fb,#ffeaf3);display:flex;align-items:center;justify-content:center;text-align:center;color:#d58aaa;font-size:11px;line-height:1.5;padding:5px}
+.card.missing{
+  filter: grayscale(1);
+  opacity: .62;
+}
+  .art{height:118px;border-radius:9px;background:linear-gradient(145deg,#fff8fb,#ffeaf3);display:flex;align-items:center;justify-content:center;text-align:center;color:#d58aaa;font-size:11px;line-height:1.5;padding:5px}
 .art img {
   width: 100%;
   height: 100%;
