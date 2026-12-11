@@ -15,7 +15,33 @@ main{max-width:1000px;margin:auto;padding:14px}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .card{min-width:0;background:#fff;border:1px solid var(--line);border-radius:13px;padding:8px 6px;box-shadow:0 3px 10px #eab5cc20}
 .art{height:118px;border-radius:9px;background:linear-gradient(145deg,#fff8fb,#ffeaf3);display:flex;align-items:center;justify-content:center;text-align:center;color:#d58aaa;font-size:11px;line-height:1.5;padding:5px}
-.id{font-size:10px;color:#b45d86;font-weight:700;margin-top:6px}.name{font-size:11px;font-weight:700;margin:3px 0 6px;line-height:1.45;min-height:32px;overflow-wrap:anywhere}
+.art img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.image-tools {
+  margin: 6px 0;
+  display: flex;
+  gap: 5px;
+}
+
+.image-tools label,
+.image-tools button {
+  font-size: 10px;
+  color: #bd5d89;
+  background: #fff4f9;
+  border: 1px solid #f2c5d9;
+  border-radius: 8px;
+  padding: 6px;
+}
+
+.image-tools input {
+  display: none;
+}
+ .id{font-size:10px;color:#b45d86;font-weight:700;margin-top:6px}.name{font-size:11px;font-weight:700;margin:3px 0 6px;line-height:1.45;min-height:32px;overflow-wrap:anywhere}
 .rarity{display:inline-block;border-radius:99px;padding:2px 7px;background:#fff0f6;color:#c34f85;font-size:9px;margin-bottom:7px}
 .owned{display:flex;flex-direction:column;gap:4px}.owned label{font-size:9px;color:#997186}.owned select{width:100%;border:1px solid var(--line);border-radius:8px;padding:6px 3px;background:#fff;color:var(--ink);font-size:10px}
 .actions{margin-top:6px}.actions a{font-size:9px;color:#c34f85;text-decoration:none}.empty{font-size:12px;padding:15px;text-align:center}
@@ -33,7 +59,13 @@ footer{text-align:center;font-size:10px;color:#a77b91;padding:22px 10px}
 <script>
 const cards=[{"id": "01-01", "name": "オーロラキスキャミソール", "rarity": "PR", "group": "オーロラキスコーデ", "official": "https://card.aikatsu.net/cardlist/index.php?category=215001&search=true"}, {"id": "01-02", "name": "アイスブルーフリルキャミソール", "rarity": "R", "group": "アイスブルーフリルコーデ", "official": "https://card.aikatsu.net/cardlist/index.php?category=215001&search=true"}, {"id": "01-03", "name": "パフスリーブレモンカラーボレロ", "rarity": "N", "group": "その他", "official": "https://card.aikatsu.net/cardlist/index.php?category=215001&search=true"}, {"id": "01-04", "name": "ピンクリボンつきフリルシャツ", "rarity": "N", "group": "その他", "official": "https://card.aikatsu.net/cardlist/index.php?category=215001&search=true"}, {"id": "01-05", "name": "ミントシフォントップス", "rarity": "N", "group": "その他", "official": "https://card.aikatsu.net/cardlist/index.php?category=215001&search=true"}, {"id": "01-06", "name": "ピンクステージベスト", "rarity": "N", "group": "ピンクステージコーデ", "official": "https://card.aikatsu.net/cardlist/index.php?category=215001&search=true"}, {"id": "01-07", "name": "オーロラキスドレープスカート", "rarity": "PR", "group": "オーロラキスコーデ", "official": "https://card.aikatsu.net/cardlist/index.php?category=215001&search=true"}, {"id": "01-08", "name": "アイスブルーフリルパニエ", "rarity": "R", "group": "アイスブルーフリルコーデ", "official": "https://card.aikatsu.net/cardlist/index.php?category=215001&search=true"}, {"id": "01-09", "name": "ラベンダーフリルスカート", "rarity": "N", "group": "その他", "official": "https://card.aikatsu.net/cardlist/index.php?category=215001&search=true"}, {"id": "01-10", "name": "ピンクギャザーフレアスカート", "rarity": "N", "group": "その他", "official": "https://card.aikatsu.net/cardlist/index.php?category=215001&search=true"}, {"id": "01-11", "name": "花柄ショートパンツ", "rarity": "N", "group": "その他", "official": "https://card.aikatsu.net/cardlist/index.php?category=215001&search=true"}, {"id": "01-12", "name": "ピンクステージスカート", "rarity": "N", "group": "ピンクステージコーデ", "official": "https://card.aikatsu.net/cardlist/index.php?category=215001&search=true"}, {"id": "01-13", "name": "小花柄イエローワンピ", "rarity": "R", "group": "ワンピース", "official": "https://card.aikatsu.net/cardlist/index.php?category=215001&search=true"}, {"id": "01-14", "name": "オーロラキスバレエシューズ", "rarity": "PR", "group": "オーロラキスコーデ", "official": "https://card.aikatsu.net/cardlist/index.php?category=215001&search=true"}, {"id": "01-15", "name": "アイスブルーシューズ", "rarity": "R", "group": "アイスブルーフリルコーデ", "official": "https://card.aikatsu.net/cardlist/index.php?category=215001&search=true"}, {"id": "01-16", "name": "イエロー編み上げブーツ", "rarity": "N", "group": "その他", "official": "https://card.aikatsu.net/cardlist/index.php?category=215001&search=true"}, {"id": "01-17", "name": "折り返しピンクショートブーツ", "rarity": "N", "group": "その他", "official": "https://card.aikatsu.net/cardlist/index.php?category=215001&search=true"}, {"id": "01-18", "name": "ピンクステージシューズ", "rarity": "N", "group": "ピンクステージコーデ", "official": "https://card.aikatsu.net/cardlist/index.php?category=215001&search=true"}, {"id": "01-19", "name": "天の川コズミックワンショルダー", "rarity": "PR", "group": "天の川コズミックコーデ", "official": "https://card.aikatsu.net/cardlist/index.php?category=215001&search=true"}, {"id": "01-20", "name": "ブラックモダンボレロ", "rarity": "R", "group": "その他", "official": "https://card.aikatsu.net/cardlist/index.php?category=215001&search=true"}, {"id": "01-21", "name": "ブラックストライプジャケット", "rarity": "N", "group": "その他", "official": "https://card.aikatsu.net/cardlist/index.php?category=215001&search=true"}, {"id": "01-22", "name": "レインボープリントシャツ", "rarity": "N", "group": "その他", "official": "https://card.aikatsu.net/cardlist/index.php?category=215001&search=true"}, {"id": "01-23", "name": "ブルーステージブラウス", "rarity": "N", "group": "ブルーステージコーデ", "official": "https://card.aikatsu.net/cardlist/index.php?category=215001&search=true"}, {"id": "01-24", "name": "天の川コズミックスカート", "rarity": "PR", "group": "天の川コズミックコーデ", "official": "https://card.aikatsu.net/cardlist/index.php?category=215001&search=true"}, {"id": "01-25", "name": "ブラックフューチャーエナメルショートパンツ", "rarity": "R", "group": "ブラックフューチャーコーデ", "official": "https://card.aikatsu.net/cardlist/index.php?category=215001&search=true"}, {"id": "01-26", "name": "ダイヤモンドチェックスカート", "rarity": "N", "group": "その他", "official": "https://card.aikatsu.net/cardlist/index.php?category=215001&search=true"}, {"id": "01-27", "name": "ブラックスキニーパンツ", "rarity": "N", "group": "その他", "official": "https://card.aikatsu.net/cardlist/index.php?category=215001&search=true"}, {"id": "01-28", "name": "ブルーステージスカート", "rarity": "N", "group": "ブルーステージコーデ", "official": "https://card.aikatsu.net/cardlist/index.php?category=215001&search=true"}, {"id": "01-29", "name": "プリズムサイバーグラフィックワンピ", "rarity": "R", "group": "ワンピース", "official": "https://card.aikatsu.net/cardlist/index.php?category=215001&search=true"}, {"id": "01-30", "name": "天の川コズミックブーツ", "rarity": "PR", "group": "天の川コズミックコーデ", "official": "https://card.aikatsu.net/cardlist/index.php?category=215001&search=true"}, {"id": "01-31", "name": "ブラックフューチャーブーツ", "rarity": "R", "group": "ブラックフューチャーコーデ", "official": "https://card.aikatsu.net/cardlist/index.php?category=215001&search=true"}, {"id": "01-32", "name": "ブルーニーハイブーツ", "rarity": "N", "group": "その他", "official": "https://card.aikatsu.net/cardlist/index.php?category=215001&search=true"}, {"id": "01-33", "name": "ブルーストラップシューズ", "rarity": "N", "group": "その他", "official": "https://card.aikatsu.net/cardlist/index.php?category=215001&search=true"}, {"id": "01-34", "name": "ブルーステージブーツ", "rarity": "N", "group": "ブルーステージコーデ", "official": "https://card.aikatsu.net/cardlist/index.php?category=215001&search=true"}, {"id": "01-35", "name": "アゲハロゴフリルトップス", "rarity": "R", "group": "アゲハコーデ", "official": "https://card.aikatsu.net/cardlist/index.php?category=215001&search=true"}, {"id": "01-36", "name": "プッチがらシャイニングトップス", "rarity": "N", "group": "その他", "official": "https://card.aikatsu.net/cardlist/index.php?category=215001&search=true"}, {"id": "01-37", "name": "セクシーロゴチューブトップ", "rarity": "N", "group": "その他", "official": "https://card.aikatsu.net/cardlist/index.php?category=215001&search=true"}, {"id": "01-38", "name": "パープルステージトップス", "rarity": "N", "group": "パープルステージコーデ", "official": "https://card.aikatsu.net/cardlist/index.php?category=215001&search=true"}, {"id": "01-39", "name": "アゲハファーつきスカート", "rarity": "R", "group": "アゲハコーデ", "official": "https://card.aikatsu.net/cardlist/index.php?category=215001&search=true"}, {"id": "01-40", "name": "ブラックウォッシュデニムミニ", "rarity": "N", "group": "その他", "official": "https://card.aikatsu.net/cardlist/index.php?category=215001&search=true"}, {"id": "01-41", "name": "ベルトつきレザースカート", "rarity": "N", "group": "その他", "official": "https://card.aikatsu.net/cardlist/index.php?category=215001&search=true"}, {"id": "01-42", "name": "パープルステージスカート", "rarity": "N", "group": "パープルステージコーデ", "official": "https://card.aikatsu.net/cardlist/index.php?category=215001&search=true"}, {"id": "01-43", "name": "パープルジュエリーワンピ", "rarity": "R", "group": "ワンピース", "official": "https://card.aikatsu.net/cardlist/index.php?category=215001&search=true"}, {"id": "01-44", "name": "アゲハレッドコクーンワンピ", "rarity": "R", "group": "アゲハコーデ", "official": "https://card.aikatsu.net/cardlist/index.php?category=215001&search=true"}, {"id": "01-45", "name": "アゲハレッドミュール", "rarity": "R", "group": "アゲハコーデ", "official": "https://card.aikatsu.net/cardlist/index.php?category=215001&search=true"}, {"id": "01-46", "name": "サイハイレザーブーツ", "rarity": "N", "group": "その他", "official": "https://card.aikatsu.net/cardlist/index.php?category=215001&search=true"}, {"id": "01-47", "name": "ゴールドチェーングラディエーター", "rarity": "R", "group": "その他", "official": "https://card.aikatsu.net/cardlist/index.php?category=215001&search=true"}, {"id": "01-48", "name": "パープルステージニーハイパンプス", "rarity": "N", "group": "パープルステージコーデ", "official": "https://card.aikatsu.net/cardlist/index.php?category=215001&search=true"}, {"id": "01-49", "name": "ブラックシフォンカチューシャ", "rarity": "R", "group": "アクセサリー", "official": "https://card.aikatsu.net/cardlist/index.php?category=215001&search=true"}, {"id": "01-50", "name": "天の川コズミックカチューシャ", "rarity": "R", "group": "天の川コズミックコーデ", "official": "https://card.aikatsu.net/cardlist/index.php?category=215001&search=true"}, {"id": "01-51", "name": "オーロラキスリボン", "rarity": "R", "group": "オーロラキスコーデ", "official": "https://card.aikatsu.net/cardlist/index.php?category=215001&search=true"}, {"id": "01-52", "name": "ジュエルつきパープルリボン", "rarity": "R", "group": "アクセサリー", "official": "https://card.aikatsu.net/cardlist/index.php?category=215001&search=true"}];
 const KEY="aikatsu-old-card-checker-v2";
-let owned={};try{owned=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+const IMAGE_KEY = "aikatsu-card-images-v1";
+
+let cardImages = {};
+try {
+  cardImages = JSON.parse(localStorage.getItem(IMAGE_KEY) || "{}");
+} catch(e) {}
+ let owned={};try{owned=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
 const $=s=>document.querySelector(s);
 const groups=[...new Set(cards.map(c=>c.group))];
 $("#groupFilter").innerHTML+=[...groups].map(g=>`<option value="${g}">${g}</option>`).join("");
@@ -42,8 +74,70 @@ function render(){
  const q=$("#search").value.trim().toLowerCase(),gf=$("#groupFilter").value,f=$("#filter").value;
  let shown=cards.filter(c=>(!q||(c.id+" "+c.name).toLowerCase().includes(q))&&(gf==="all"||c.group===gf)&&(f==="all"||(f==="owned"?(owned[c.id]||0)>0:(owned[c.id]||0)===0)));
  let grouped={};shown.forEach(c=>(grouped[c.group]??=[]).push(c));
- $("#list").innerHTML=Object.entries(grouped).map(([g,arr])=>`<section class="group"><h2>♡ ${g} <small>${arr.length}枚表示</small></h2><div class="grid">${arr.map(c=>`<article class="card"><div class="art">♡<br>公式カード画像<br>は公式ページで確認</div><div class="id">${c.id}</div><div class="name">${c.name}</div><span class="rarity">${c.rarity}</span><div class="owned"><label>所持枚数</label><select data-id="${c.id}">${[0,1,2,3,4,5,6,7,8,9,10].map(n=>`<option value="${n}" ${Number(owned[c.id]||0)===n?"selected":""}>${n===0?"未所持":n===10?"10枚以上":n+"枚"}</option>`).join("")}</select></div><div class="actions"><a href="${c.official}" target="_blank" rel="noopener">公式カードリストで確認 ↗</a></div></article>`).join("")}</div></section>`).join("")||'<p class="empty">該当するカードがありません。</p>';
+ $("#list").innerHTML=Object.entries(grouped).map(([g,arr])=>`<section class="group"><h2>♡ ${g} <small>${arr.length}枚表示</small></h2><div class="grid">${arr.map(c=>`<article class="card"><div class="art">
+  ${cardImages[c.id]
+    ? `<img src="${cardImages[c.id]}" alt="${c.name}">`
+    : "♡<br>カード画像を追加してね"}
+</div>
+
+<div class="image-tools">
+  <label>
+    画像を追加
+    <input type="file" accept="image/*" data-image-id="${c.id}">
+  </label>
+  ${cardImages[c.id]
+    ? `<button type="button" data-remove-image="${c.id}">削除</button>`
+    : ""}
+</div><div class="id">${c.id}</div><div class="name">${c.name}</div><span class="rarity">${c.rarity}</span><div class="owned"><label>所持枚数</label><select data-id="${c.id}">${[0,1,2,3,4,5,6,7,8,9,10].map(n=>`<option value="${n}" ${Number(owned[c.id]||0)===n?"selected":""}>${n===0?"未所持":n===10?"10枚以上":n+"枚"}</option>`).join("")}</select></div><div class="actions"><a href="${c.official}" target="_blank" rel="noopener">公式カードリストで確認 ↗</a></div></article>`).join("")}</div></section>`).join("")||'<p class="empty">該当するカードがありません。</p>';
  $("#list").querySelectorAll("select").forEach(el=>el.addEventListener("change",e=>{owned[e.target.dataset.id]=Number(e.target.value);save()}));
+// 画像を追加
+$("#list").querySelectorAll('input[type="file"]').forEach(el => {
+  el.addEventListener("change", e => {
+    const file = e.target.files[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+
+    reader.onload = () => {
+      const img = new Image();
+
+      img.onload = () => {
+        const canvas = document.createElement("canvas");
+        const scale = Math.min(1, 600 / img.width, 800 / img.height);
+
+        canvas.width = img.width * scale;
+        canvas.height = img.height * scale;
+
+        canvas.getContext("2d").drawImage(
+          img, 0, 0, canvas.width, canvas.height
+        );
+
+        cardImages[e.target.dataset.imageId] =
+          canvas.toDataURL("image/jpeg", 0.75);
+
+        try {
+          localStorage.setItem(IMAGE_KEY, JSON.stringify(cardImages));
+          render();
+        } catch (error) {
+          alert("保存容量がいっぱい！画像を小さくして試してね。");
+        }
+      };
+
+      img.src = reader.result;
+    };
+
+    reader.readAsDataURL(file);
+  });
+});
+
+// 画像を削除
+$("#list").querySelectorAll("[data-remove-image]").forEach(el => {
+  el.addEventListener("click", e => {
+    delete cardImages[e.target.dataset.removeImage];
+    localStorage.setItem(IMAGE_KEY, JSON.stringify(cardImages));
+    render();
+  });
+});
  const kinds=Object.values(owned).filter(n=>n>0).length,total=Object.values(owned).reduce((a,n)=>a+Number(n||0),0),rate=Math.round(kinds/cards.length*100);
  $("#ownedKinds").textContent=kinds;$("#ownedTotal").textContent=total;$("#rate").textContent=rate+"%";$("#bar").style.width=rate+"%";
 }
